@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}SmartTracc{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="../static/styles.css">
+{% endblock %}
+{% block content %}
+    <nav class="navbar w-100 m-auto px-2 py-2 mb-5">
+        <div class="container-fluid d-flex">
+            <a class="text-decoration-none d-flex mt-2">
+                <div class="bname fw-bold fs-4 me-2 px-2 rounded-2">
+                    ST
+                </div><p class="link fw-bold fs-4">SmartTracc</p>
+            </a>
+            <a href="{{ url_for ('home') }}"><button class="btn mb-2 log-in-button fw-bold" id="button">Sign Up</button></a>
+        </div>
+    </nav>
+    <form class="col-12 col-sm-6 col-lg-4 m-auto text-light rounded-4 p-4" novalidate method="POST", action="{{ url_for('login') }}">
+        <p class="fs-3">Log In</p>
+        {{ form.csrf_token }}
+        <div class="mb-3">
+            {{ form.email.label(class_="form-label fw-bold") }} {{ form.email(class_="form-control mb-2",placeholder="e.g. johndoe@example.com") }}
+            {% if form.email.errors %}
+                {% for error in form.email.errors %}
+                    <span style="color: #ff0c0c;">{{ error }}</span>
+                {% endfor %}
+            {% endif %}
+        </div>
+        <div class="mb-4">
+            {{ form.password.label(class_="form-label fw-bold") }} {{ form.password(class_="form-control mb-2",placeholder="e.g. 123") }}
+            {% if form.password.errors %}
+                {% for error in form.password.errors %}
+                    <span style="color: #ff0c0c;">{{ error }}</span>
+                {% endfor %}
+            {% endif %}
+        </div>
+        {{ form.button(class_="btn fw-bold w-100 py-2", id_="button")}}
+    </form>
+{% endblock %}

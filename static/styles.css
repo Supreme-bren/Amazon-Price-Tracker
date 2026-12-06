@@ -1,0 +1,71 @@
+*,*::before,*::after{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+:root{
+    --primary-color: #0B132B;
+    --secondary-color: #1C2541;
+    --accent-color: #3A506B;
+    --accent2-color: #61CCCA;
+    --button-hover: #66D6D4;
+}
+body{
+    min-height: 100vh;
+    line-height: 1.5;
+    background-color: var(--primary-color);
+    padding-top: 1px;
+}
+.navbar{
+    background-color: var(--secondary-color);
+    width: 100%;
+}
+nav{
+    border-bottom: 1px solid var(--accent-color);
+}
+.link{
+    color: white;
+}
+.bname{
+    background-color: var(--accent2-color);
+    color: black;
+    width: 50%;
+    height: 100%;
+}
+#subtext{
+    color: lightgray;
+}
+#name, #email, #password, #confirm_password{
+    background-color: var(--primary-color);
+    border-color: var(--accent-color);
+    color: white;
+}
+
+#name::placeholder, #email::placeholder,#password::placeholder, #confirm_password::placeholder{
+    color: lightslategray;
+}
+#button{
+    background-color: var(--accent2-color);
+    color: black;
+}
+#button:hover{
+    background-color: var(--button-hover);
+}
+#button:active{
+    background-color: var(--accent2-color);
+}
+
+.sign-up-form, form{
+    background-color: var(--secondary-color);
+}
+span{
+    display: block;
+}
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, input:autofill, input:-webkit-autofill:active{
+    box-shadow: 0 0 0 1000px var(--primary-color) inset !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--primary-color) inset !important;
+    -webkit-text-fill-color: white !important;
+    transition: background-color 5000s ease-in-out 0s, color 5000s ease-in-out 0s;  
+    caret-color: white;
+}
+

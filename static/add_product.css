@@ -1,0 +1,60 @@
+*,*::before,*::after{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+:root{
+    --primary-color: #0B132B;
+    --secondary-color: #1C2541;
+    --accent-color: #3A506B;
+    --accent2-color: #61CCCA;
+    --button-hover: #66D6D4;
+}
+body{
+    min-height: 100vh;
+    line-height: 1.5;
+    background-color: var(--primary-color);
+    padding-top: 1px;
+}
+.navbar{
+    background-color: var(--secondary-color);
+    width: 100%;
+}
+nav{
+    border-bottom: solid 1px var(--accent-color);
+}
+.bname{
+    background-color: var(--accent2-color);
+    color: black;
+    width: 50%;
+    height: 100%;
+}
+.link{
+    color: white;
+}
+#nav-item, #dropdown-link{
+    color: lightgray;
+}
+.dropdown-menu{
+    background-color: var(--primary-color);
+    border-color: var(--accent-color);
+}
+.dropdown-menu a{
+    color: white;
+}
+.dropdown-menu a:hover{
+    background-color: var(--accent2-color);
+    color: black;
+}
+#nav-item:hover, #dropdown-link:hover{
+    color: whitesmoke;
+}
+#home{
+    color: var(--accent2-color);
+}
+#home:hover{
+    color: var(--button-hover);
+}
+#add-button{
+    
+}

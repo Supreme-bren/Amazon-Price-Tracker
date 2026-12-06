@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}SmartTracc - Track Pricing Of Your Favorite Amazon Items{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="../static/styles.css">
+{% endblock %}
+{% block content %}
+    <nav class="navbar m-auto px-2 py-2 mb-5 w-100">
+        <div class="container-fluid d-flex"> 
+            <a class="text-decoration-none d-flex mt-2">
+                <div class="bname fw-bold fs-4 me-2 px-2 rounded-2">
+                    ST
+                </div><p class="link fw-bold fs-4">SmartTracc</p>
+            </a>
+            <a href="{{ url_for('login') }}"><button class="btn mb-2 log-in-button fw-bold" id="button">Log in</button></a>
+        </div>
+    </nav>
+    <form class="col-ms-12 col-sm-8 col-lg-6 col-xl-4 m-auto text-light rounded-4 p-4" novalidate method="POST", action="{{ url_for('home') }}">
+        <p class="fs-3">Create your account</p>
+        <p class="mb-3" id="subtext">Join and begin tracking your favorite products.</p>
+        {{ form.csrf_token }}
+        <div class="mb-3">
+            {{ form.name.label(class_="form-label fw-bold") }} {{ form.name(class_="form-control mb-2",placeholder="e.g. John Doe") }}
+            {% if form.name.errors %}
+                {% for error in form.name.errors %}
+                    <span style="color: #ff0c0c;">{{ error }}</span>
+                {% endfor %}
+            {% endif %}
+        </div>
+        <div class="mb-3">
+            {{ form.email.label(class_="form-label fw-bold") }} {{ form.email(class_="form-control mb-2",placeholder="e.g. johndoe@example.com") }}
+            {% if form.email.errors %}
+                {% for error in form.email.errors %}
+                    <span style="color: #ff0c0c;">{{ error }}</span>
+                {% endfor %}
+            {% endif %}
+        </div>
+        <div class="mb-3">
+            {{ form.password.label(class_="form-label fw-bold") }} {{ form.password(class_="form-control mb-2",placeholder="e.g. 123") }}
+            {% if form.password.errors %}
+                {% for error in form.password.errors %}
+                    <span style="color: #ff0c0c;">{{ error }}</span>
+                {% endfor %}
+            {% endif %}
+        </div>
+        <div class="mb-4">
+            {{ form["confirm_password"].label(class_="form-label fw-bold") }} {{ form["confirm_password"](class_="form-control mb-2") }}
+        </div>
+        {{ form.button(class_="btn fw-bold w-100 py-2", id_="button")}}
+    </form>
+{% endblock %}

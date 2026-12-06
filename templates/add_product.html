@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}SmartTracc - Add Products{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="../static/add_product.css" />
+{% endblock %}
+{% block content %}
+    <nav class="navbar m-auto px-2 py-2 mb-5 w-100 d-flex  ">
+        <div class="container-fluid d-flex"> 
+            <a class="text-decoration-none d-flex mt-2"href="{{ url_for('dashboard') }}">
+                <div class="bname fw-bold fs-4 me-2 px-2 rounded-2">
+                    ST
+                </div><p class="link fw-bold fs-4">SmartTracc</p>
+            </a>
+            <ul class="nav nav-pills mb-2">
+                <li class="nav-item"><a href="#" class="nav-link" id="home">Product List</a></li>
+                <!-- <li class="nav-item"><a href="{{ url_for('add_product') }}" class="nav-link" id="nav-item">Add Product</a></li> -->
+                <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="dropdown-link">Settings</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Change Email</a></li>
+                        <li><a class="dropdown-item" href="#">Change Password</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="{{ url_for('login') }}" class="nav-link" id="nav-item">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+{% endblock %}
